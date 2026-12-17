@@ -20,7 +20,9 @@ function Resources() {
   useEffect(() => {
     const fetchResources = async () => {
       try {
-        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/resources`);
+        const response = await fetch(
+          `${import.meta.env.VITE_API_URL}/api/resources`
+        );
 
         if (!response.ok) {
           throw new Error("Unable to load resources");
@@ -56,44 +58,87 @@ function Resources() {
     Organization: "Support Organizations",
   };
 
+  const categoryIcons = {
+    Rights: "⚖",
+    Scheme: "✿",
+    Helpline: "☎",
+    Organization: "♡",
+  };
+
   return (
-    <div className="resources-page">
-      <nav className="resources-navbar">
-        <Link to="/" className="home-brand">
-          <span className="brand-icon">W</span>
-          Women Support Portal
+    <div className="res2-page">
+
+      <nav className="res2-navbar">
+        <Link to="/" className="home2-brand">
+          <span className="home2-logo">W</span>
+          <span>
+            <strong>Women Support</strong>
+            <small>AND AWARENESS PORTAL</small>
+          </span>
         </Link>
 
-        <Link to="/" className="resources-home-link">
-          ← Back to Home
-        </Link>
+        <div className="res2-nav-actions">
+          <Link to="/" className="res2-back-link">
+            ← Back to Home
+          </Link>
+
+          <Link to="/admin/login" className="home2-admin-link">
+            Admin Login →
+          </Link>
+        </div>
       </nav>
 
-      <header className="resources-hero">
-        <span>INFORMATION • GUIDANCE • SUPPORT</span>
-        <h1>Explore Our Resources</h1>
+      <header className="res2-hero">
+        <span className="res2-hero-tag">
+          ✨ INFORMATION • GUIDANCE • SUPPORT
+        </span>
+
+        <h1>
+          Explore Our <span>Resources</span>
+        </h1>
+
         <p>
-          Find information about women's rights, government schemes,
-          helplines and organizations offering support.
+          Discover reliable information about women's rights,
+          government schemes, helplines and organizations
+          offering support.
         </p>
+
+        <div className="res2-hero-decoration">♡</div>
       </header>
 
-      <main className="resources-content">
-        <section className="resources-search-section">
-          <div className="resources-section-heading">
-            <h2>Available Resources</h2>
-            <p>Search and explore information by category.</p>
+      <main className="res2-content">
+
+        <section className="res2-search-section">
+
+          <div className="res2-section-heading">
+            <div>
+              <span>FIND THE SUPPORT YOU NEED</span>
+              <h2>Available Resources</h2>
+              <p>
+                Search and explore useful information by category.
+              </p>
+            </div>
+
+            <div className="res2-total">
+              <strong>{resources.length}</strong>
+              <span>Total Resources</span>
+            </div>
           </div>
 
-          <div className="resource-filters">
-            <input
-              type="text"
-              placeholder="Search resources by title..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
+          <div className="res2-filter-box">
+
+            <div className="res2-search-input">
+              <span>⌕</span>
+              <input
+                type="text"
+                placeholder="Search resources by title..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
 
             <select
+              className="res2-category-select"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
             >
@@ -103,26 +148,63 @@ function Resources() {
               <option value="Helpline">Helplines</option>
               <option value="Organization">Support Organizations</option>
             </select>
+
+          </div>
+
+          <div className="res2-category-chips">
+            {[
+              { label: "All", value: "" },
+              { label: "Women's Rights", value: "Rights" },
+              { label: "Schemes", value: "Scheme" },
+              { label: "Helplines", value: "Helpline" },
+              { label: "Organizations", value: "Organization" },
+            ].map((item) => (
+              <button
+                key={item.value || "all"}
+                className={
+                  category === item.value
+                    ? "res2-chip res2-chip-active"
+                    : "res2-chip"
+                }
+                onClick={() => setCategory(item.value)}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
 
           {!loading && !error && (
-            <p className="resource-count">
-              Showing {filteredResources.length} of {resources.length} resources
+            <p className="res2-result-count">
+              Showing <strong>{filteredResources.length}</strong> of{" "}
+              <strong>{resources.length}</strong> resources
             </p>
           )}
+
         </section>
 
         {loading ? (
-          <p className="resource-message">Loading resources...</p>
+          <p className="res2-message">Loading resources...</p>
         ) : error ? (
-          <p className="resource-message">{error}</p>
+          <p className="res2-message">{error}</p>
         ) : filteredResources.length === 0 ? (
-          <p className="resource-message">No resources found.</p>
+          <p className="res2-message">No resources found.</p>
         ) : (
-          <div className="resource-list">
+
+          <div className="res2-grid">
             {filteredResources.map((resource) => (
-              <div className="resource-card" key={resource._id}>
-                <span className="resource-category-tag">
+              <article className="res2-card" key={resource._id}>
+
+                <div className="res2-card-top">
+                  <span className={`res2-resource-icon res2-${resource.category}`}>
+                    {categoryIcons[resource.category] || "♡"}
+                  </span>
+
+                  <span className="res2-card-number">
+                    RESOURCE
+                  </span>
+                </div>
+
+                <span className={`res2-category-tag res2-tag-${resource.category}`}>
                   {categoryNames[resource.category] || resource.category}
                 </span>
 
@@ -132,21 +214,28 @@ function Resources() {
 
                 <Link
                   to={`/resources/${resource._id}`}
-                  className="resource-details-link"
+                  className="res2-details-link"
                 >
-                  View Full Details →
+                  View Full Details <span>→</span>
                 </Link>
-              </div>
+
+              </article>
             ))}
           </div>
+
         )}
+
       </main>
 
-      <footer className="home-footer resources-footer">
-        <p>Women Support & Awareness Portal</p>
-        <span>Information • Awareness • Empowerment</span>
+      <footer className="home2-footer">
+        <div>
+          <strong>Women Support & Awareness Portal</strong>
+          <span>Information • Awareness • Empowerment</span>
+        </div>
+
         <Link to="/admin/login">Admin Login</Link>
       </footer>
+
     </div>
   );
 }

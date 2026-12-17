@@ -6,7 +6,6 @@ import "../App.css";
 function ResourceForm() {
   const navigate = useNavigate();
   const { id } = useParams();
-
   const token = localStorage.getItem("token");
 
   const [formData, setFormData] = useState({
@@ -99,126 +98,182 @@ function ResourceForm() {
   };
 
   return (
-    <div className="resource-form-page">
+    <div className="form2-page">
 
-      <nav className="form-navbar">
-        <Link to="/" className="home-brand">
-          <span className="brand-icon">W</span>
-          Women Support Portal
+      <nav className="form2-navbar">
+        <Link to="/" className="form2-brand">
+          <span className="form2-brand-icon">W</span>
+          <span>Women Support Portal</span>
         </Link>
 
-        <Link to="/admin/dashboard" className="form-back-link">
+        <Link to="/admin/dashboard" className="form2-back-link">
           ← Back to Dashboard
         </Link>
       </nav>
 
-      <main className="resource-form-main">
+      <main className="form2-main">
 
-        <div className="resource-form-heading">
-          <span>RESOURCE MANAGEMENT</span>
+        <div className="form2-heading">
+          <span className="form2-eyebrow">
+            RESOURCE MANAGEMENT
+          </span>
 
-          <h1>{id ? "Edit Resource" : "Add New Resource"}</h1>
+          <h1>
+            {id ? "Edit Resource" : "Add New Resource"}
+          </h1>
 
           <p>
             {id
-              ? "Update the resource information below."
-              : "Add important information to the Women Support Portal."}
+              ? "Keep important information accurate and up to date."
+              : "Share useful information and support resources with women."}
           </p>
         </div>
 
-        <div className="resource-form-card">
+        <div className="form2-layout">
 
-          <div className="form-card-heading">
-            <h2>Resource Information</h2>
-            <p>Fields marked with * are required.</p>
-          </div>
+          <aside className="form2-info-panel">
+            <div className="form2-info-icon">✦</div>
 
-          {error && <p className="form-error">{error}</p>}
+            <h2>
+              Every resource can make a difference.
+            </h2>
 
-          <form onSubmit={handleSubmit}>
+            <p>
+              Help visitors discover important rights,
+              government schemes, helplines and support
+              organizations.
+            </p>
 
-            <div className="form-field">
-              <label>Resource Title *</label>
-              <input
-                type="text"
-                name="title"
-                placeholder="Enter resource title"
-                value={formData.title}
-                onChange={handleChange}
-                required
-              />
+            <div className="form2-info-divider"></div>
+
+            <div className="form2-info-point">
+              <span>01</span>
+              <p>Provide a clear resource title.</p>
             </div>
 
-            <div className="form-field">
-              <label>Category *</label>
-              <select
-                name="category"
-                value={formData.category}
-                onChange={handleChange}
-                required
-              >
-                <option value="Rights">Women's Rights</option>
-                <option value="Scheme">Government Schemes</option>
-                <option value="Helpline">Helplines</option>
-                <option value="Organization">Support Organizations</option>
-              </select>
+            <div className="form2-info-point">
+              <span>02</span>
+              <p>Choose the correct category.</p>
             </div>
 
-            <div className="form-field">
-              <label>Description *</label>
-              <textarea
-                name="description"
-                placeholder="Enter detailed resource information..."
-                value={formData.description}
-                onChange={handleChange}
-                minLength="20"
-                rows="6"
-                required
-              />
+            <div className="form2-info-point">
+              <span>03</span>
+              <p>Include accurate information.</p>
+            </div>
+          </aside>
+
+          <section className="form2-card">
+
+            <div className="form2-card-heading">
+              <div>
+                <span className="form2-card-label">
+                  RESOURCE DETAILS
+                </span>
+                <h2>Resource Information</h2>
+                <p>Fields marked with * are required.</p>
+              </div>
+
+              <span className="form2-card-icon">✎</span>
             </div>
 
-            <div className="form-field">
-              <label>Contact Number</label>
-              <input
-                type="text"
-                name="contactNumber"
-                placeholder="Enter contact number"
-                value={formData.contactNumber}
-                onChange={handleChange}
-              />
-            </div>
+            {error && (
+              <p className="form2-error">{error}</p>
+            )}
 
-            <div className="form-field">
-              <label>Official Website Link</label>
-              <input
-                type="url"
-                name="websiteLink"
-                placeholder="https://example.com"
-                value={formData.websiteLink}
-                onChange={handleChange}
-              />
-            </div>
+            <form onSubmit={handleSubmit}>
 
-            <div className="form-actions">
-              <button type="submit" className="form-save-button">
-                {id ? "Update Resource" : "Add Resource"}
-              </button>
+              <div className="form2-field">
+                <label htmlFor="title">Resource Title *</label>
+                <input
+                  id="title"
+                  type="text"
+                  name="title"
+                  placeholder="Enter resource title"
+                  value={formData.title}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
 
-              <button
-                type="button"
-                className="form-cancel-button"
-                onClick={() => navigate("/admin/dashboard")}
-              >
-                Cancel
-              </button>
-            </div>
+              <div className="form2-field">
+                <label htmlFor="category">Category *</label>
+                <select
+                  id="category"
+                  name="category"
+                  value={formData.category}
+                  onChange={handleChange}
+                  required
+                >
+                  <option value="Rights">Women's Rights</option>
+                  <option value="Scheme">Government Schemes</option>
+                  <option value="Helpline">Helplines</option>
+                  <option value="Organization">Support Organizations</option>
+                </select>
+              </div>
 
-          </form>
+              <div className="form2-field">
+                <label htmlFor="description">Description *</label>
+                <textarea
+                  id="description"
+                  name="description"
+                  placeholder="Enter detailed resource information..."
+                  value={formData.description}
+                  onChange={handleChange}
+                  minLength="20"
+                  rows="6"
+                  required
+                />
+                <span className="form2-hint">
+                  Provide at least 20 characters of information.
+                </span>
+              </div>
+
+              <div className="form2-field">
+                <label htmlFor="contactNumber">Contact Number</label>
+                <input
+                  id="contactNumber"
+                  type="text"
+                  name="contactNumber"
+                  placeholder="Enter contact number"
+                  value={formData.contactNumber}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="form2-field">
+                <label htmlFor="websiteLink">Official Website Link</label>
+                <input
+                  id="websiteLink"
+                  type="url"
+                  name="websiteLink"
+                  placeholder="https://example.com"
+                  value={formData.websiteLink}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="form2-actions">
+                <button type="submit" className="form2-save-button">
+                  {id ? "Update Resource" : "Add Resource"}
+                  <span>→</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="form2-cancel-button"
+                  onClick={() => navigate("/admin/dashboard")}
+                >
+                  Cancel
+                </button>
+              </div>
+
+            </form>
+          </section>
+
         </div>
-
       </main>
 
-      <footer className="dashboard-footer">
+      <footer className="form2-footer">
         Women Support & Awareness Portal
       </footer>
 

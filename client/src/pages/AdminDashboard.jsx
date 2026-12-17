@@ -29,6 +29,7 @@ function AdminDashboard() {
 
       if (response.ok) {
         setResources(data.resources);
+        setError("");
       } else {
         setError("Unable to load resources.");
       }
@@ -81,74 +82,132 @@ function AdminDashboard() {
   ];
 
   return (
-    <div className="dashboard-page">
+    <div className="ad2-page">
 
-      <nav className="dashboard-navbar">
-        <Link to="/" className="home-brand">
-          <span className="brand-icon">W</span>
-          Women Support Portal
+      <aside className="ad2-sidebar">
+        <Link to="/" className="ad2-brand">
+          <span className="ad2-brand-icon">W</span>
+          <span>
+            <strong>Women Support</strong>
+            <small>AND AWARENESS PORTAL</small>
+          </span>
         </Link>
 
-        <button
-          className="dashboard-logout"
-          onClick={handleLogout}
-        >
-          Logout
-        </button>
-      </nav>
+        <div className="ad2-side-label">MAIN MENU</div>
 
-      <main className="dashboard-main">
+        <div className="ad2-nav-item ad2-nav-active">
+          <span>▦</span> Dashboard
+        </div>
 
-        <section className="dashboard-welcome">
+        <Link to="/" className="ad2-nav-item">
+          <span>⌂</span> Visit Website
+        </Link>
+
+        <div className="ad2-sidebar-bottom">
+          <div className="ad2-admin-profile">
+            <div className="ad2-avatar">A</div>
+            <div>
+              <strong>Portal Admin</strong>
+              <small>Administrator</small>
+            </div>
+          </div>
+
+          <button
+            className="ad2-logout"
+            onClick={handleLogout}
+          >
+            ↪ &nbsp; Logout
+          </button>
+        </div>
+      </aside>
+
+      <main className="ad2-main">
+
+        <header className="ad2-topbar">
           <div>
-            <span className="dashboard-tag">
-              ADMINISTRATION PANEL
+            <span className="ad2-breadcrumb">
+              HOME / ADMINISTRATION
             </span>
+            <h1>Dashboard Overview</h1>
+          </div>
 
-            <h1>Admin Dashboard</h1>
+          <div className="ad2-topbar-right">
+            <span className="ad2-status">
+              <span></span> System Active
+            </span>
+          </div>
+        </header>
 
+        <section className="ad2-welcome">
+          <div>
+            <span className="ad2-welcome-tag">
+              ✨ ADMIN CONTROL CENTER
+            </span>
+            <h2>Welcome Back, Admin!</h2>
             <p>
-              Manage and organize Women Support Portal resources.
+              Manage resources and make important support
+              information accessible to women.
             </p>
           </div>
 
           <Link
             to="/admin/resource/add"
-            className="dashboard-add-button"
+            className="ad2-add-button"
           >
             + Add New Resource
           </Link>
         </section>
 
-        <section className="dashboard-stats">
-          <div className="dashboard-stat-card">
-            <span>Total Resources</span>
+        <section className="ad2-stats-grid">
+
+          <div className="ad2-stat-card ad2-stat-purple">
+            <div className="ad2-stat-top">
+              <span>Total Resources</span>
+              <span className="ad2-stat-icon">▤</span>
+            </div>
             <h2>{resources.length}</h2>
-            <p>Available portal resources</p>
+            <p>All available resources</p>
           </div>
 
-          {categories.map((category) => (
-            <div className="dashboard-stat-card" key={category}>
-              <span>{category}</span>
+          {categories.map((category, index) => (
+            <div
+              className={`ad2-stat-card ad2-stat-${index}`}
+              key={category}
+            >
+              <div className="ad2-stat-top">
+                <span>{category}</span>
+                <span className="ad2-stat-icon">
+                  {["♡", "✿", "☎", "✧"][index]}
+                </span>
+              </div>
+
               <h2>
                 {resources.filter(
                   (resource) => resource.category === category
                 ).length}
               </h2>
-              <p>Resources available</p>
+
+              <p>Available resources</p>
             </div>
           ))}
+
         </section>
 
-        <section className="dashboard-table-section">
-          <div className="dashboard-table-heading">
+        <section className="ad2-resource-section">
+
+          <div className="ad2-section-heading">
             <div>
+              <span className="ad2-section-tag">
+                RESOURCE MANAGEMENT
+              </span>
               <h2>Manage Resources</h2>
-              <p>View, edit and delete portal resources.</p>
+              <p>
+                Organize, update and maintain portal information.
+              </p>
             </div>
 
-            <span className="dashboard-resource-count">
-              {resources.length} Resources
+            <span className="ad2-count">
+              {resources.length} TOTAL
             </span>
           </div>
 
@@ -156,14 +215,14 @@ function AdminDashboard() {
             <p className="dashboard-error">{error}</p>
           )}
 
-          <div className="dashboard-table-wrapper">
-            <table className="dashboard-table">
+          <div className="ad2-table-container">
+            <table className="ad2-table">
               <thead>
                 <tr>
-                  <th>Resource Title</th>
-                  <th>Category</th>
-                  <th>Contact Number</th>
-                  <th>Actions</th>
+                  <th>RESOURCE TITLE</th>
+                  <th>CATEGORY</th>
+                  <th>CONTACT NUMBER</th>
+                  <th>ACTIONS</th>
                 </tr>
               </thead>
 
@@ -171,40 +230,44 @@ function AdminDashboard() {
                 {resources.length > 0 ? (
                   resources.map((resource) => (
                     <tr key={resource._id}>
-                      <td className="dashboard-resource-title">
+                      <td className="ad2-title-cell">
                         {resource.title}
                       </td>
 
                       <td>
-                        <span className="dashboard-category">
+                        <span className="ad2-category">
                           {resource.category}
                         </span>
                       </td>
 
-                      <td>
+                      <td className="ad2-contact">
                         {resource.contactNumber || "N/A"}
                       </td>
 
-                      <td className="dashboard-actions">
-                        <Link
-                          to={`/admin/resource/edit/${resource._id}`}
-                          className="dashboard-edit-button"
-                        >
-                          Edit
-                        </Link>
+                      <td>
+                        <div className="ad2-actions">
+                          <Link
+                            to={`/admin/resource/edit/${resource._id}`}
+                            className="ad2-edit"
+                          >
+                            Edit
+                          </Link>
 
-                        <button
-                          className="dashboard-delete-button"
-                          onClick={() => deleteResource(resource._id)}
-                        >
-                          Delete
-                        </button>
+                          <button
+                            className="ad2-delete"
+                            onClick={() =>
+                              deleteResource(resource._id)
+                            }
+                          >
+                            Delete
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))
                 ) : (
                   <tr>
-                    <td colSpan="4" className="dashboard-empty">
+                    <td colSpan="4" className="ad2-empty">
                       No resources available.
                     </td>
                   </tr>
@@ -212,14 +275,15 @@ function AdminDashboard() {
               </tbody>
             </table>
           </div>
+
         </section>
 
+        <footer className="ad2-footer">
+          Women Support & Awareness Portal
+          <span>Empowering Women • Creating Awareness</span>
+        </footer>
+
       </main>
-
-      <footer className="dashboard-footer">
-        Women Support & Awareness Portal
-      </footer>
-
     </div>
   );
 }
