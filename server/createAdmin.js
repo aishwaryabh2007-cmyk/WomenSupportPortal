@@ -5,40 +5,33 @@ const bcrypt = require("bcryptjs");
 const connectDB = require("./config/db");
 const Admin = require("./models/Admin");
 
-const createAdmin = async () => {
+const updateAdminPassword = async () => {
   try {
     await connectDB();
 
-    const name = "Portal Admin";
-    const email = "admin@gmail.com";
-    const password = "Admin@12345";
+    const email = process.env.ADMIN_EMAIL;
+    const newPassword = process.env.ADMIN_PASSWORD;
 
-    const existingAdmin = await Admin.findOne({ email });
-
-    if (existingAdmin) {
-      console.log("Admin account already exists.");
-      process.exit(0);
+    if (!email || !newPassword) {
+      throw new Error("Admin email or password is missing in .env");
     }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const admin = await Admin.findOne({ email });
 
-    await Admin.create({
-      name,
-      email,
-      password: hashedPassword,
-      role: "admin"
-    });
+    if (!admin) {
+      throw new Error("Existing admin account not found.");
+    }
 
-    console.log("Admin account created successfully!");
-    console.log("Email:", email);
-    console.log("Password:", password);
+    admin.password = await bcrypt.hash(newPassword, 10);
+    await admin.save();
+
+    console.log("Admin password updated successfully!");
 
     process.exit(0);
-
   } catch (error) {
     console.error("Error:", error.message);
     process.exit(1);
   }
 };
 
-createAdmin();
+updateAdminPassword();
