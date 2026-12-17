@@ -22,7 +22,7 @@ function AdminDashboard() {
   const fetchResources = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/resources"
+        `${import.meta.env.VITE_API_URL}/api/resources`
       );
 
       const data = await response.json();
@@ -46,7 +46,7 @@ function AdminDashboard() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/resources/${id}`,
+        `${import.meta.env.VITE_API_URL}/api/resources/${id}`,
         {
           method: "DELETE",
           headers: {

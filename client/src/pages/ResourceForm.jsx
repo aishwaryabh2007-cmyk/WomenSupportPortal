@@ -33,7 +33,7 @@ function ResourceForm() {
   const fetchResource = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/resources/${id}`
+        `${import.meta.env.VITE_API_URL}/api/resources/${id}`
       );
 
       const data = await response.json();
@@ -68,8 +68,8 @@ function ResourceForm() {
     try {
       const response = await fetch(
         id
-          ? `http://localhost:5000/api/resources/${id}`
-          : "http://localhost:5000/api/resources",
+          ? `${import.meta.env.VITE_API_URL}/api/resources/${id}`
+          : `${import.meta.env.VITE_API_URL}/api/resources`,
         {
           method: id ? "PUT" : "POST",
           headers: {
